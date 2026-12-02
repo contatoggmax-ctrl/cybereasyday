@@ -161,6 +161,7 @@ function renderProductPage(p) {
               <div class="buybox-brand-row">
                 <p class="buybox-brand">${p.brand}</p>
                 ${rv ? `
+                  <span class="buybox-brand-sep" aria-hidden="true"></span>
                   <a href="#opiniones" class="buybox-rating" onclick="scrollToReviews(event)" aria-label="Ver ${rv.totalRatings} opiniones, calificación ${rv.average.toFixed(1)} de 5">
                     <span class="buybox-rating-score">${rv.average.toFixed(1)}</span>
                     ${typeof rvStars === 'function' ? rvStars(rv.average, 13) : ''}
@@ -169,7 +170,12 @@ function renderProductPage(p) {
                 ` : ''}
               </div>
               <h1 class="buybox-title">${p.name}</h1>
-              <p class="buybox-sku">SKU: ${p.sku}</p>
+              ${p.bestSeller ? `
+                <div class="buybox-bestseller">
+                  <span class="badge-bestseller">MÁS VENDIDO</span>
+                  ${p.soldText ? `<span class="bestseller-count">${p.soldText}</span>` : ''}
+                </div>
+              ` : `<p class="buybox-sku">SKU: ${p.sku}</p>`}
             </div>
 
             <div style="display:flex;flex-direction:column;gap:4px">
@@ -595,6 +601,8 @@ const PRODUCTS = {
     name: 'Set Taladro Percutor 20V 66Nm Brushless + Herramientas Manuales — 166 Piezas con Maletín',
     brand: 'Total',
     sku: '1428654',
+    bestSeller: true,
+    soldText: '+4.519 vendidos',
     category: 'Herramientas',
     price: '$29.900',
     oldPrice: '$159.900',
