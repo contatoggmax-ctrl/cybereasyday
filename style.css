@@ -1242,30 +1242,54 @@ main { display: flex; flex-direction: column; gap: 32px; padding-bottom: 16px; }
   flex-direction: column;
   gap: 8px;
   padding: 12px;
-  border: 1px solid rgba(228,0,43,0.3);
+  border: 1px solid rgba(228, 0, 43, 0.28);
   border-radius: var(--radius);
-  background: rgba(228,0,43,0.05);
+  background: #ffffff;
+}
+.stock-alert-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
 }
 .stock-alert-label {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   font-size: 14px;
   font-weight: 600;
   color: var(--primary);
 }
+.stock-alert-label svg {
+  flex-shrink: 0;
+}
+.stock-alert-sold {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--primary);
+  background: rgba(228, 0, 43, 0.1);
+  padding: 2px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
 .stock-bar {
-  height: 6px;
+  height: 7px;
   width: 100%;
-  background: var(--secondary);
+  background: rgba(228, 0, 43, 0.14);
   border-radius: 100px;
   overflow: hidden;
 }
 .stock-bar-fill {
   height: 100%;
   border-radius: 100px;
-  background: var(--primary);
-  transition: width 1s ease;
+  background: #e4002b;
+  animation: stockBarFill 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  transition: width 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes stockBarFill {
+  from { width: 0%; }
+  to { width: var(--sold-pct, 85%); }
 }
 
 /* Quantity */
@@ -1714,12 +1738,9 @@ details summary { padding: 12px 14px; }
   .reviews-section, .recommended-section { padding: 20px; }
   .rv-layout { grid-template-columns: 240px 1fr; gap: 32px; }
 }
-/* Celular: botões lado a lado (comprar visível mais cedo) */
+/* Celular: botão comprar largura total logo abaixo do alerta de estoque */
 @media (max-width: 767px) {
-  .product-buybox { display: grid; grid-template-columns: auto 1fr; column-gap: 10px; }
-  .product-buybox > *:not(.qty-control):not(.btn-buy) { grid-column: 1 / -1; }
-  .qty-control { grid-column: 1; }
-  .btn-buy { grid-column: 2; height: 40px; }
+  .stock-alert-sold { font-size: 11.5px; padding: 2px 7px; }
   .delivery-info { flex-direction: row; flex-wrap: wrap; column-gap: 16px; }
   .delivery-title { width: 100%; }
 }
