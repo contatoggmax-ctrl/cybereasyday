@@ -118,6 +118,7 @@ function renderProductPage(p) {
   if (!container) return;
 
   const soldPct = 100 - (p.stockPct || 35);
+  const rv = typeof REVIEWS !== 'undefined' ? REVIEWS[p.id] : null;
 
   container.innerHTML = `
     <div class="product-page-bg">
@@ -157,7 +158,16 @@ function renderProductPage(p) {
           <!-- Buy Box -->
           <div class="product-buybox">
             <div>
-              <p class="buybox-brand">${p.brand}</p>
+              <div class="buybox-brand-row">
+                <p class="buybox-brand">${p.brand}</p>
+                ${rv ? `
+                  <a href="#opiniones" class="buybox-rating" onclick="scrollToReviews(event)" aria-label="Ver ${rv.totalRatings} opiniones, calificación ${rv.average.toFixed(1)} de 5">
+                    <span class="buybox-rating-score">${rv.average.toFixed(1)}</span>
+                    ${typeof rvStars === 'function' ? rvStars(rv.average, 13) : ''}
+                    <span class="buybox-rating-count">(${rv.totalRatings} opiniones)</span>
+                  </a>
+                ` : ''}
+              </div>
               <h1 class="buybox-title">${p.name}</h1>
               <p class="buybox-sku">SKU: ${p.sku}</p>
             </div>
@@ -409,6 +419,16 @@ function selectImg(idx, src) {
   currentImgIndex = idx;
 }
 
+function scrollToReviews(e) {
+  if (e) e.preventDefault();
+  const target = document.getElementById('opiniones');
+  if (!target) return;
+  const header = document.querySelector('.main-header');
+  const offset = (header ? header.offsetHeight : 0) + 12;
+  const y = target.getBoundingClientRect().top + window.pageYOffset - offset;
+  window.scrollTo({ top: y, behavior: 'smooth' });
+}
+
 const DEFAULT_CHECKOUT_URL = 'https://cybereasyseguro.online/checkouts/cn/hWNJm8V7W1moWSWrG6L48M7O/es-ar/information?_r=AQABONiln1aJGJnJl70oeQ4ztU6GcWjd9EjlD8EzNwzml_Y6JvWE&preview_theme_id=191393071316';
 
 function buyNow(id) {
@@ -584,9 +604,11 @@ const PRODUCTS = {
     stockPct: 15,
     images: [
       'images/easy/taladro/1.jpg',
-      'images/easy/taladro/2.jpg',
-      'images/easy/taladro/3.jpg',
-      'images/easy/taladro/4.jpg',
+      'https://http2.mlstatic.com/D_Q_NP_974120-MLA119242686180_112026-R.webp',
+      'https://http2.mlstatic.com/D_NQ_NP_2X_669249-MLA119242862768_112026-F.webp',
+      'https://http2.mlstatic.com/D_NQ_NP_2X_968510-MLA87732878253_072025-F.webp',
+      'https://http2.mlstatic.com/D_NQ_NP_2X_602166-MLA87732839435_072025-F.webp',
+      'https://http2.mlstatic.com/D_Q_NP_844686-MLA120947101297_112026-R.webp',
     ],
     checkoutUrl: 'https://cybereasyseguro.online/checkouts/cn/hWNJm8V7W1moWSWrG6L48M7O/es-ar/information?_r=AQABONiln1aJGJnJl70oeQ4ztU6GcWjd9EjlD8EzNwzml_Y6JvWE&preview_theme_id=191393071316',
     description: `
