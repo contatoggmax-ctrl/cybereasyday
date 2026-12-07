@@ -619,10 +619,10 @@ const PRODUCTS = {
     bestSeller: true,
     soldText: '+4.519 vendidos',
     category: 'Herramientas',
-    price: '$29.900',
-    oldPrice: '$159.900',
+    price: '$34.900',
+    oldPrice: '$199.990',
     priceNoTax: null,
-    discount: 81,
+    discount: 83,
     stock: 3,
     stockPct: 15,
     images: [
