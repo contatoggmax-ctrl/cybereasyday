@@ -100,9 +100,18 @@ let currentImgIndex = 0;
 
 function initProductPage() {
   const urlParams = new URLSearchParams(window.location.search);
-  const productId = urlParams.get('id');
-  if (!productId) return;
+  const paramId = urlParams.get('id');
+  const container = document.getElementById('product-page-container');
 
+  // Se acessar a raiz do domínio apenas com ?id=... (sem /product.html), abre o produto automaticamente
+  if (!container) {
+    if (paramId && PRODUCTS[paramId]) {
+      window.location.replace('product.html' + window.location.search);
+    }
+    return;
+  }
+
+  const productId = paramId || 'set-taladro-percutor-total';
   const product = PRODUCTS[productId];
   if (!product) {
     document.title = 'Producto no encontrado - Easy';

@@ -359,7 +359,7 @@
       <p class="sub">Taladro Percutor 20V Brushless + 166 piezas con maletín</p>
     </div>
 
-    <a class="product" href="https://easycyber.vercel.app/product.html?id=set-taladro-percutor-total"
+    <a class="product" href="product.html?id=set-taladro-percutor-total"
       aria-label="Ver oferta">
       <span class="off">-81%</span>
       <img src="images/easy/taladro/1.jpg" alt="Set Taladro Percutor 20V 166 Piezas con Maletín" />
@@ -396,7 +396,7 @@
     </div>
 
     <div class="cta-wrap">
-      <a class="cta" href="https://easycyber.vercel.app/product.html?id=set-taladro-percutor-total">¡Quiero mi
+      <a class="cta" href="product.html?id=set-taladro-percutor-total">¡Quiero mi
         oferta!</a>
       <p class="stock"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
           fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
@@ -447,6 +447,13 @@
         h.textContent = p(Math.floor(t / 3600)); m.textContent = p(Math.floor(t % 3600 / 60)); s.textContent = p(t % 60);
       }
       tick(); setInterval(tick, 1000);
+      // Rota dinâmica independente de domínio (usa o ?id= da URL + repassa UTMs/fbclid)
+      var params = new URLSearchParams(window.location.search);
+      if (!params.get('id')) params.set('id', 'set-taladro-percutor-total');
+      var targetHref = 'product.html?' + params.toString();
+      document.querySelectorAll('a.product, a.cta').forEach(function (a) {
+        a.setAttribute('href', targetHref);
+      });
     })();
   </script>
 </body>
