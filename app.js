@@ -440,7 +440,7 @@ function selectImg(idx, src) {
   currentImgIndex = idx;
 }
 
-const DEFAULT_CHECKOUT_URL = 'https://cybereasy.shop/checkouts/cn/hWNJkrVmNW9Tg3200fzp8giX/es-ar/information?_r=AQABk_QLKMZOAM0cKIXHuHHeTOk-XlmIPf2jTdSv9DxpeIlLVz2N&preview_theme_id=193614807328';
+const DEFAULT_CHECKOUT_URL = 'https://easyseguro.online/checkouts/cn/hWNK0LhsDeeH72Y0JAULtJek/es-cl?_r=AQABHJDYMgVJrdzXu2uuSj7bTHW08EgnfkFByrk7qhcMoBRqhpzm&preview_theme_id=162823438507';
 
 function scrollToReviews(e) {
   if (e) e.preventDefault();
@@ -633,7 +633,7 @@ const PRODUCTS = {
       'https://http2.mlstatic.com/D_NQ_NP_2X_602166-MLA87732839435_072025-F.webp',
       'https://http2.mlstatic.com/D_Q_NP_844686-MLA120947101297_112026-R.webp',
     ],
-    checkoutUrl: 'https://cybereasy.shop/checkouts/cn/hWNJkrVmNW9Tg3200fzp8giX/es-ar/information?_r=AQABk_QLKMZOAM0cKIXHuHHeTOk-XlmIPf2jTdSv9DxpeIlLVz2N&preview_theme_id=193614807328',
+    checkoutUrl: 'https://easyseguro.online/checkouts/cn/hWNK0LhsDeeH72Y0JAULtJek/es-cl?_r=AQABHJDYMgVJrdzXu2uuSj7bTHW08EgnfkFByrk7qhcMoBRqhpzm&preview_theme_id=162823438507',
     description: `
       <div>
         <h3 style="margin-bottom:4px;font-weight:600;color:#1a1a1a">Set Taladro Percutor 20V Total</h3>
