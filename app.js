@@ -467,7 +467,7 @@ function parsePrice(priceStr) {
 }
 
 function formatPrice(n) {
-  return '$' + n.toLocaleString('es-CL', { minimumFractionDigits: 0, maximumFractionDigits: 0 });
+  return '$' + n.toLocaleString('es-AR', { minimumFractionDigits: 0, maximumFractionDigits: 0 });
 }
 
 // =========================================
@@ -480,10 +480,10 @@ const PRODUCTS = {
     brand: 'M+Design',
     sku: '1433435',
     category: 'Muebles',
-    price: '$34.900',
-    oldPrice: '$199.990',
-    priceNoTax: null,
-    discount: 83,
+    price: '$29.900',
+    oldPrice: '$159.900',
+    priceNoTax: '$24.710,74',
+    discount: 81,
     stock: 7,
     stockPct: 35,
     images: [
@@ -560,7 +560,7 @@ const PRODUCTS = {
     category: 'Electro',
     price: '$29.900',
     oldPrice: '$139.995',
-    priceNoTax: null,
+    priceNoTax: '$24.710,74',
     discount: 79,
     stock: 5,
     stockPct: 25,
@@ -619,10 +619,10 @@ const PRODUCTS = {
     bestSeller: true,
     soldText: '+4.519 vendidos',
     category: 'Herramientas',
-    price: '$34.900',
-    oldPrice: '$199.990',
-    priceNoTax: null,
-    discount: 83,
+    price: '$29.900',
+    oldPrice: '$159.900',
+    priceNoTax: '$24.710,74',
+    discount: 81,
     stock: 3,
     stockPct: 15,
     images: [
@@ -767,7 +767,7 @@ const PRODUCTS = {
     category: 'Herramientas',
     price: '$31.900',
     oldPrice: '$159.900',
-    priceNoTax: null,
+    priceNoTax: '$26.363,64',
     discount: 80,
     stock: 4,
     stockPct: 20,
@@ -809,7 +809,7 @@ const PRODUCTS = {
     category: 'Electro',
     price: '$49.000',
     oldPrice: '$700.000',
-    priceNoTax: null,
+    priceNoTax: '$40.495,87',
     discount: 93,
     stock: 2,
     stockPct: 10,

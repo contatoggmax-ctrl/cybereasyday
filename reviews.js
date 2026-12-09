@@ -19,14 +19,14 @@ const REVIEWS = {
     ],
     // Para adicionar mais opiniões, basta acrescentar objetos nesta lista.
     items: [
-      { rating: 5, country: 'Chile', date: 'Hace 10 meses', likes: 54,
+      { rating: 5, country: 'Argentina', date: 'Hace 10 meses', likes: 54,
         text: 'Crees que lo tenes todo. ? fama. ? dinero? familia. ? hasta que te das cuenta que te faltaba esto. Ahí entendes todo…ves la vida desde otros ojos…desde los ojos de quien porta ese maletín y lo logra todo.' },
-      { rating: 5, country: 'Chile', date: 'Hace 9 meses', likes: 14,
+      { rating: 5, country: 'Argentina', date: 'Hace 9 meses', likes: 14,
         text: 'Excelente kit muy bueno y el atornillador excelente y viva milei jaja.' },
-      { rating: 5, country: 'Chile', date: 'Hace 11 meses', likes: 13,
+      { rating: 5, country: 'Argentina', date: 'Hace 11 meses', likes: 13,
         media: [{ type: 'img', src: RV + 'f1.webp' }],
         text: 'Lo recibi hace un rato, parece de buena calidad, tanto los plasticos y terminaciones, veré cuando lo empiece a usar si cambio de opinión.\nTrae un manual en español y otro en ingles, que hablan sobre la seguridad y caracteristicas del producto. Pero no dice nada del tiempo de carga de la bateria ni cuanto tiempo de trabajo continuo es posible ejecutar. Habrá que usarlo para averiguarlo.\nPor lo demas es un set muy completo.' },
-      { rating: 5, country: 'Chile', date: 'Hace 11 meses', likes: 12,
+      { rating: 5, country: 'Argentina', date: 'Hace 11 meses', likes: 12,
         media: [{ type: 'img', src: RV + 'f2.webp' }, { type: 'img', src: RV + 'f3.webp' }],
         text: 'Hermoso, kit supercompleto! el taladro funciona de 10. Lo compre para mi esposo y le encantó!.' },
     ],
