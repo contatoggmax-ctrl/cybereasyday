@@ -1,5 +1,5 @@
 // =========================================
-//  CYBER EASY - App Logic
+//  easyCYBERDAY - App Logic
 // =========================================
 
 // --- Mobile Menu ---
@@ -114,20 +114,19 @@ function initProductPage() {
   const productId = paramId || 'set-taladro-percutor-total';
   const product = PRODUCTS[productId];
   if (!product) {
-    document.title = 'Producto no encontrado - Easy';
+    document.title = 'Producto no encontrado | easyCYBERDAY';
     return;
   }
 
-  document.title = `${product.name} - Easy`;
+  document.title = `${product.name} | easyCYBERDAY`;
   renderProductPage(product);
 }
 
 function renderProductPage(p) {
   const container = document.getElementById('product-page-container');
   if (!container) return;
-
-  const soldPct = 100 - (p.stockPct || 35);
-  const rv = typeof REVIEWS !== 'undefined' ? REVIEWS[p.id] : null;
+  const soldPct = Math.min(96, Math.max(55, 100 - (p.stockPct || 35)));
+  const rev = (typeof REVIEWS !== 'undefined' && REVIEWS[p.id]) ? REVIEWS[p.id] : null;
 
   container.innerHTML = `
     <div class="product-page-bg">
@@ -151,7 +150,7 @@ function renderProductPage(p) {
           <div class="product-gallery">
             <div class="main-img-wrap">
               <img id="main-product-img" class="product-main-img" src="${p.images[0]}" alt="${p.name}" />
-              <span class="cyber-label">CYBER <b>MONDAY</b></span>
+              <span class="cyber-label notranslate" translate="no">CYBER <b>MONDAY</b></span>
             </div>
             <ul class="thumb-list" aria-label="Imágenes del producto">
               ${p.images.map((img, i) => `
@@ -169,12 +168,12 @@ function renderProductPage(p) {
             <div>
               <div class="buybox-brand-row">
                 <p class="buybox-brand">${p.brand}</p>
-                ${rv ? `
-                  <span class="buybox-brand-sep" aria-hidden="true"></span>
-                  <a href="#opiniones" class="buybox-rating" onclick="scrollToReviews(event)" aria-label="Ver ${rv.totalRatings} opiniones, calificación ${rv.average.toFixed(1)} de 5">
-                    <span class="buybox-rating-score">${rv.average.toFixed(1)}</span>
-                    ${typeof rvStars === 'function' ? rvStars(rv.average, 13) : ''}
-                    <span class="buybox-rating-count">(${rv.totalRatings} opiniones)</span>
+                ${rev ? `
+                  <span class="buybox-brand-sep" aria-hidden="true">|</span>
+                  <a href="#opiniones" class="buybox-rating" onclick="scrollToReviews(event)" aria-label="Ver ${rev.totalRatings} opiniones, promedio ${rev.average} de 5">
+                    <span class="buybox-rating-score">${rev.average.toFixed(1)}</span>
+                    ${typeof rvStars === 'function' ? rvStars(rev.average, 13) : ''}
+                    <span class="buybox-rating-count">(${rev.totalRatings} opiniones)</span>
                   </a>
                 ` : ''}
               </div>
@@ -182,7 +181,7 @@ function renderProductPage(p) {
               ${p.bestSeller ? `
                 <div class="buybox-bestseller">
                   <span class="badge-bestseller">MÁS VENDIDO</span>
-                  ${p.soldText ? `<span class="bestseller-count">${p.soldText}</span>` : ''}
+                  <span class="bestseller-count">${p.soldText || '+4.519 vendidos'}</span>
                 </div>
               ` : `<p class="buybox-sku">SKU: ${p.sku}</p>`}
             </div>
@@ -199,7 +198,7 @@ function renderProductPage(p) {
               ${p.priceNoTax ? `<p class="price-no-tax">Precio sin impuestos nacionales: ${p.priceNoTax}</p>` : ''}
             </div>
 
-            <p class="sold-by">Vendido por <span>Easy</span></p>
+            <p class="sold-by">Vendido por <span class="notranslate" translate="no">Easy</span></p>
 
             ${p.stock ? `
               <div class="stock-alert" role="status">
@@ -208,9 +207,9 @@ function renderProductPage(p) {
                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4"/></svg>
                     ¡Últimas ${p.stock} unidades disponibles!
                   </p>
-                  <span class="stock-alert-sold">${soldPct}% vendido</span>
+                  <span class="stock-sold-badge">${soldPct}% vendido</span>
                 </div>
-                <div class="stock-bar"><div class="stock-bar-fill" style="--sold-pct:${soldPct}%;width:${soldPct}%"></div></div>
+                <div class="stock-bar"><div class="stock-bar-fill" id="stock-bar-fill" style="width:${Math.max(35, soldPct - 30)}%" data-target="${soldPct}%"></div></div>
               </div>
             ` : ''}
 
@@ -353,6 +352,13 @@ function renderProductPage(p) {
   `;
 
   initStickyBuy();
+
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      const barFill = document.getElementById('stock-bar-fill');
+      if (barFill && barFill.dataset.target) barFill.style.width = barFill.dataset.target;
+    });
+  });
 
   // Fix breadcrumb for desktop
   const sep2 = document.getElementById('bc-sep-2');

@@ -1,5 +1,5 @@
 // =========================================
-//  CYBER EASY - Opiniones del producto
+//  easyCYBERDAY - Opiniones del producto
 // =========================================
 const RV = 'images/reviews/taladro/';
 

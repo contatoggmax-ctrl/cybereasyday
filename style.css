@@ -1,5 +1,5 @@
 /* =========================================
-   CYBER EASY - DESIGN SYSTEM
+   easyCYBERDAY - DESIGN SYSTEM
    ========================================= */
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -967,7 +967,7 @@ main { display: flex; flex-direction: column; gap: 32px; padding-bottom: 16px; }
   padding: 40px 16px;
 }
 @media (min-width: 768px) {
-  .footer-grid { grid-template-columns: repeat(4, 1fr) 1.3fr; }
+  .footer-grid { grid-template-columns: repeat(3, 1fr) 1.3fr; }
 }
 
 .footer-links h3 {
@@ -1152,21 +1152,22 @@ main { display: flex; flex-direction: column; gap: 32px; padding-bottom: 16px; }
 
 .thumb-list {
   display: flex;
-  gap: 8px;
+  gap: 6px;
   overflow-x: auto;
   scrollbar-width: none;
   margin-top: 16px;
   padding-bottom: 4px;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   justify-content: center;
 }
 .thumb-list li { flex-shrink: 0; }
+@media (max-width: 380px) { .thumb-list { justify-content: flex-start; } }
 .thumb-list::-webkit-scrollbar { display: none; }
 
 .thumb-btn {
   flex-shrink: 0;
-  width: 64px;
-  height: 64px;
+  width: 52px;
+  height: 52px;
   overflow: hidden;
   border-radius: 6px;
   border: 2px solid var(--border);
@@ -1174,7 +1175,10 @@ main { display: flex; flex-direction: column; gap: 32px; padding-bottom: 16px; }
   cursor: pointer;
   transition: border-color var(--transition);
 }
-@media (min-width: 768px) { .thumb-btn { width: 96px; height: 96px; } }
+@media (min-width: 768px) {
+  .thumb-list { gap: 8px; }
+  .thumb-btn { width: 82px; height: 82px; }
+}
 .thumb-btn.active { border-color: var(--primary); }
 .thumb-btn img {
   width: 100%;
@@ -1198,32 +1202,49 @@ main { display: flex; flex-direction: column; gap: 32px; padding-bottom: 16px; }
   display: flex;
   align-items: center;
   justify-content: flex-start;
-  gap: 10px;
+  gap: 8px;
   flex-wrap: wrap;
 }
-.buybox-brand { font-size: 14px; color: var(--muted); line-height: 1; }
+
+.buybox-brand { font-size: 14px; font-weight: 500; color: var(--muted); line-height: 1; }
+
 .buybox-brand-sep {
-  width: 1px;
-  height: 13px;
-  background: var(--border);
-  flex-shrink: 0;
+  color: rgba(228, 0, 43, 0.35);
+  font-size: 13px;
+  line-height: 1;
+  user-select: none;
 }
 
 .buybox-rating {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  font-size: 13px;
-  color: var(--fg);
   text-decoration: none;
   cursor: pointer;
   transition: opacity var(--transition);
 }
-.buybox-rating:hover { opacity: 0.85; }
-.buybox-rating:hover .buybox-rating-count { text-decoration: underline; color: var(--primary); }
-.buybox-rating-score { font-weight: 600; color: var(--muted); line-height: 1; }
-.buybox-rating .rv-stars { gap: 1px; }
-.buybox-rating-count { font-size: 12.5px; color: var(--muted); line-height: 1; }
+.buybox-rating:hover { opacity: 0.82; }
+.buybox-rating .rv-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+}
+.buybox-rating-score {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--fg);
+  line-height: 1;
+}
+.buybox-rating-count {
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1;
+}
+.buybox-rating:hover .buybox-rating-count {
+  text-decoration: underline;
+}
+
+.reviews-section { scroll-margin-top: 84px; }
 
 .buybox-title {
   font-size: 18px;
@@ -1237,29 +1258,28 @@ main { display: flex; flex-direction: column; gap: 32px; padding-bottom: 16px; }
 .buybox-sku { font-size: 12px; color: var(--muted); margin-top: 4px; }
 
 .buybox-bestseller {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 8px;
   margin-top: 8px;
-  flex-wrap: wrap;
 }
+
 .badge-bestseller {
-  display: inline-flex;
-  align-items: center;
-  background: #e4002b;
+  background: var(--primary);
   color: #ffffff;
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   padding: 3px 7px;
-  border-radius: 4px;
+  border-radius: 3px;
   line-height: 1.2;
 }
+
 .bestseller-count {
   font-size: 12.5px;
-  font-weight: 500;
-  color: var(--muted);
+  font-weight: 600;
+  color: var(--fg);
   line-height: 1.2;
 }
 
@@ -1297,41 +1317,42 @@ main { display: flex; flex-direction: column; gap: 32px; padding-bottom: 16px; }
 .stock-alert {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 12px;
-  border: 1px solid rgba(228, 0, 43, 0.28);
+  gap: 9px;
+  padding: 12px 14px;
+  border: 1.5px solid rgba(228, 0, 43, 0.35);
   border-radius: var(--radius);
   background: #ffffff;
 }
 .stock-alert-header {
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  justify-content: space-between;
   gap: 8px;
 }
 .stock-alert-label {
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 14px;
-  font-weight: 600;
+  font-size: 13.5px;
+  font-weight: 700;
   color: var(--primary);
+  line-height: 1.25;
 }
 .stock-alert-label svg {
   flex-shrink: 0;
 }
-.stock-alert-sold {
-  font-size: 12px;
+.stock-sold-badge {
+  background: var(--primary);
+  color: #ffffff;
+  font-size: 11px;
   font-weight: 700;
-  color: var(--primary);
-  background: rgba(228, 0, 43, 0.1);
-  padding: 2px 8px;
-  border-radius: 999px;
+  padding: 3px 8px;
+  border-radius: 100px;
   white-space: nowrap;
-  flex-shrink: 0;
+  letter-spacing: 0.01em;
 }
 .stock-bar {
-  height: 7px;
+  height: 8px;
   width: 100%;
   background: rgba(228, 0, 43, 0.14);
   border-radius: 100px;
@@ -1340,13 +1361,8 @@ main { display: flex; flex-direction: column; gap: 32px; padding-bottom: 16px; }
 .stock-bar-fill {
   height: 100%;
   border-radius: 100px;
-  background: #e4002b;
-  animation: stockBarFill 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-  transition: width 0.85s cubic-bezier(0.22, 1, 0.36, 1);
-}
-@keyframes stockBarFill {
-  from { width: 0%; }
-  to { width: var(--sold-pct, 85%); }
+  background: var(--primary);
+  transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* Quantity */
@@ -1926,4 +1942,16 @@ details summary { padding: 12px 14px; }
   }
   .compare-section .compare-wrap,
   .compare-section .compare-table { width: 100%; max-width: 100%; }
+}
+
+/* Own-brand header SVG logo */
+.logo-link img.brand-logo-img {
+  width: auto !important;
+  height: 36px !important;
+}
+@media (min-width: 768px) {
+  .logo-link img.brand-logo-img {
+    width: auto !important;
+    height: 44px !important;
+  }
 }
