@@ -864,8 +864,15 @@ const PRODUCTS = {
 // =========================================
 //  INIT
 // =========================================
+// Renderiza a página do produto imediatamente no primeiro frame (sem esperar DOMContentLoaded)
+let __productRendered = false;
+if (document.getElementById('product-page-container')) {
+  initProductPage();
+  __productRendered = true;
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   initCarousel('hero');
   initBackToTop();
-  initProductPage();
+  if (!__productRendered) initProductPage();
 });
