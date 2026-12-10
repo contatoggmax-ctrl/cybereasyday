@@ -114,11 +114,11 @@ function initProductPage() {
   const productId = paramId || 'set-taladro-percutor-total';
   const product = PRODUCTS[productId];
   if (!product) {
-    document.title = 'Producto no encontrado | easyCYBERDAY';
+    document.title = 'Producto no encontrado';
     return;
   }
 
-  document.title = `${product.name} | easyCYBERDAY`;
+  document.title = product.name;
   renderProductPage(product);
 }
 
