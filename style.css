@@ -1,5 +1,5 @@
 /* =========================================
-   easyCYBERDAY - DESIGN SYSTEM
+   Especial Navidad - DESIGN SYSTEM
    ========================================= */
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -1700,13 +1700,43 @@ details[open] .chevron { transform: rotate(180deg); }
   .reviews-section, .recommended-section { padding: 18px 14px; }
 }
 
-/* Selo Cyber Monday */
+/* Selo Especial Navidad */
 .cyber-label {
-  background: #0b0b0b; color: #fff; font-style: normal; font-weight: 800; font-size: 12px;
-  letter-spacing: 1.5px; padding: 7px 12px; gap: 5px; border-radius: 0 0 10px 0;
-  box-shadow: 0 4px 14px rgba(0,0,0,.25);
+  background: linear-gradient(135deg, #b80022 0%, #e4002b 60%, #99001b 100%);
+  color: #fff; font-style: normal; font-weight: 800; font-size: 11.5px;
+  letter-spacing: 0.9px; padding: 7px 12px; gap: 5px; border-radius: 0 0 10px 0;
+  border-right: 1px solid rgba(255, 212, 0, 0.55);
+  border-bottom: 1px solid rgba(255, 212, 0, 0.55);
+  box-shadow: 0 4px 14px rgba(184, 0, 34, .32);
 }
-.cyber-label b { color: var(--primary); font-weight: 900; }
+.cyber-label b { color: #ffe600; font-weight: 900; }
+
+/* Etiqueta Beneficio Navidad aplicado + Entrega antes de Navidad */
+.navidad-coupon-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+  background: #ecfdf5;
+  border: 1px solid #86efac;
+  color: #15803d;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 6px;
+  margin-bottom: 2px;
+}
+.navidad-coupon-pill b { font-weight: 800; }
+
+.delivery-row.delivery-xmas {
+  color: #15803d;
+  font-weight: 700;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  padding: 5px 10px;
+  border-radius: 6px;
+  width: fit-content;
+}
 
 /* Banner de cuotas no celular: faixa rolando, legível */
 @media (max-width: 767px) {

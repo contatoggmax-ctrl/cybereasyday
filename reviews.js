@@ -1,5 +1,5 @@
 // =========================================
-//  easyCYBERDAY - Opiniones del producto
+//  Especial Navidad - Opiniones del producto
 // =========================================
 const RV = 'images/reviews/taladro/';
 
@@ -19,6 +19,10 @@ const REVIEWS = {
     ],
     // Para adicionar mais opiniões, basta acrescentar objetos nesta lista.
     items: [
+      { rating: 5, country: 'Argentina', date: 'Hace 2 días', likes: 39,
+        text: 'Lo compré aprovechando la promo de Navidad para regalarle a mi marido y llegó rapidísimo, en menos de 48 hs ya lo tenía en casa. El maletín pesa bastante y trae absolutamente todo, las 2 baterías vienen con carga. Un regalo de diez por este precio.' },
+      { rating: 5, country: 'Argentina', date: 'Hace 4 días', likes: 27,
+        text: 'Increíble oferta navideña, pensé que por el descuento iba a tardar pero llegó impecable y súper bien embalado para poner abajo del arbolito. Probé el percutor en ladrillo macizo y agujerea sin esfuerzo.' },
       { rating: 5, country: 'Argentina', date: 'Hace 10 meses', likes: 54,
         text: 'Crees que lo tenes todo. ? fama. ? dinero? familia. ? hasta que te das cuenta que te faltaba esto. Ahí entendes todo…ves la vida desde otros ojos…desde los ojos de quien porta ese maletín y lo logra todo.' },
       { rating: 5, country: 'Argentina', date: 'Hace 9 meses', likes: 14,
