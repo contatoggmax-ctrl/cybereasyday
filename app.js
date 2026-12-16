@@ -476,7 +476,6 @@ function getCheckoutUrl(p) {
 // =========================================
 //  SECRET CHRISTMAS GIFT + VTEX MINICART
 // =========================================
-const XMAS_GIFT_KEY = 'xmasGiftUnlocked_v1';
 const XMAS_LAST_PROD_KEY = 'xmasActiveProduct_v1';
 
 const XMAS_SECRET_GIFT = {
@@ -490,19 +489,26 @@ const XMAS_SECRET_GIFT = {
 };
 
 let __xmasActiveId = 'set-taladro-percutor-total';
+let __xmasGiftUnlocked = false;
 let __xmasPopupTimer = null;
 let __xmasUnwrapping = false;
+
+// Limpa qualquer flag antiga salva em testes anteriores para o modal sempre aparecer ao entrar
+try {
+  localStorage.removeItem('xmasGiftUnlocked_v1');
+  localStorage.removeItem('xmasGiftUnlocked');
+} catch (e) {}
 
 function fmtVtexPrice(n) {
   return '$ ' + Math.round(n).toLocaleString('es-AR', { minimumFractionDigits: 0, maximumFractionDigits: 0 });
 }
 
 function isGiftUnlocked() {
-  try { return localStorage.getItem(XMAS_GIFT_KEY) === '1'; } catch (e) { return false; }
+  return __xmasGiftUnlocked;
 }
 
 function unlockXmasGift() {
-  try { localStorage.setItem(XMAS_GIFT_KEY, '1'); } catch (e) {}
+  __xmasGiftUnlocked = true;
   syncGiftAndCartUI();
 }
 
@@ -649,18 +655,17 @@ function syncGiftAndCartUI() {
 
 function initXmasFunnel(p) {
   __xmasActiveId = p.id;
+  __xmasGiftUnlocked = false;
   try { localStorage.setItem(XMAS_LAST_PROD_KEY, p.id); } catch (e) {}
   ensureXmasDOM();
   syncGiftAndCartUI();
 
   if (__xmasPopupTimer) clearTimeout(__xmasPopupTimer);
-  if (!isGiftUnlocked()) {
-    __xmasPopupTimer = setTimeout(() => {
-      const cartEl = document.getElementById('xmas-cart-overlay');
-      if (cartEl && cartEl.classList.contains('open')) return;
-      if (!isGiftUnlocked()) showXmasGiftModal();
-    }, 3800);
-  }
+  __xmasPopupTimer = setTimeout(() => {
+    const cartEl = document.getElementById('xmas-cart-overlay');
+    if (cartEl && cartEl.classList.contains('open')) return;
+    if (!isGiftUnlocked()) showXmasGiftModal();
+  }, 2600);
 }
 
 function showXmasGiftModal() {
@@ -719,14 +724,9 @@ function acceptGiftAndOpenCart() {
   openCartDrawer(__xmasActiveId);
 }
 
-function claimGiftInsideCart() {
-  unlockXmasGift();
-  renderCartDrawerContents(getActiveProduct());
-  try { if (typeof fbq === 'function') fbq('trackCustom', 'XmasGiftClaimedInCart', { product: __xmasActiveId }); } catch (e) {}
-}
-
-function notifyPromoQtyLimit() {
-  showToast('Máximo 1 unidad promocional por pedido');
+function openGiftModalFromCart() {
+  closeCartDrawer();
+  showXmasGiftModal();
 }
 
 function renderCartDrawerContents(p) {
@@ -756,11 +756,7 @@ function renderCartDrawerContents(p) {
         </div>
         ${p.oldPrice ? `<p class="vtex-mc-old"><span>${fmtVtexPrice(pOld)}</span></p>` : ''}
         <div class="vtex-mc-actions">
-          <div class="vtex-mc-stepper" aria-label="Cantidad">
-            <button type="button" class="vtex-mc-step-btn is-disabled" aria-label="Disminuir">−</button>
-            <div class="vtex-mc-step-val">1</div>
-            <button type="button" class="vtex-mc-step-btn" onclick="notifyPromoQtyLimit()" aria-label="Aumentar">+</button>
-          </div>
+          <span class="vtex-mc-gift-qty">Cantidad: 1</span>
         </div>
       </div>
     </article>
@@ -784,8 +780,8 @@ function renderCartDrawerContents(p) {
       </article>
     ` : `
       <div class="vtex-mc-unclaimed">
-        <p>Tenés 1 Regalo Secreto de Navidad disponible sin cargo</p>
-        <button type="button" onclick="claimGiftInsideCart()">Sumar gratis</button>
+        <p>Tenés 1 Regalo Secreto de Navidad sin abrir</p>
+        <button type="button" onclick="openGiftModalFromCart()">Abrir regalo</button>
       </div>
     `}
   `;
