@@ -1846,8 +1846,7 @@ details summary { padding: 12px 14px; }
   .product-buybox > *:not(.qty-control):not(.btn-buy) { grid-column: 1 / -1; }
   .qty-control { grid-column: 1; }
   .btn-buy { grid-column: 2; height: 40px; }
-  .delivery-info { flex-direction: row; flex-wrap: wrap; column-gap: 16px; }
-  .delivery-title { width: 100%; }
+  .delivery-info { flex-direction: column; gap: 7px; }
 }
 
 /* Toast discreto: sem fundo, só texto com check verde */
