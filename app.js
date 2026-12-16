@@ -111,12 +111,12 @@ function initProductPage() {
     return;
   }
 
-  const productId = paramId || 'set-taladro-percutor-total';
-  const product = PRODUCTS[productId];
-  if (!product) {
-    document.title = 'Producto no encontrado';
-    return;
+  let productId = paramId || 'set-taladro-percutor-total';
+  if (!PRODUCTS[productId] && paramId) {
+    const matched = Object.keys(PRODUCTS).find(k => paramId.includes(k));
+    productId = matched || 'set-taladro-percutor-total';
   }
+  const product = PRODUCTS[productId] || PRODUCTS['set-taladro-percutor-total'];
 
   document.title = product.name;
   renderProductPage(product);
@@ -480,22 +480,14 @@ const XMAS_GIFT_KEY = 'xmasGiftUnlocked_v1';
 const XMAS_LAST_PROD_KEY = 'xmasActiveProduct_v1';
 
 const XMAS_SECRET_GIFT = {
-  brand: 'Especial Navidad',
-  name: 'Regalo Secreto de Navidad — Producto Sorpresa',
+  brand: 'Total',
+  subtitle: 'Especial Navidad · Pack Seguridad 3 en 1',
+  modalTitle: 'Especial Navidad — Kit Navideño Seguridad Pro 3 en 1',
+  name: 'Kit Navideño Seguridad Pro 3 en 1',
+  desc: 'Protector auditivo + Guantes + Lentes de protección',
+  anchorOldPrice: '$ 24.900',
+  img: 'images/easy/kit-seguridad-total.jpg?v=2',
 };
-
-const MYSTERY_GIFT_SVG = `
-  <svg width="46" height="46" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <rect x="10" y="26" width="44" height="30" rx="4" fill="#E4002B"/>
-    <rect x="28" y="26" width="8" height="30" fill="#FFD400"/>
-    <rect x="7" y="18" width="50" height="9" rx="3" fill="#C80024"/>
-    <rect x="28" y="18" width="8" height="9" fill="#FFE033"/>
-    <path d="M32 18C24 8 15 11 19 17.5C22 19.5 28 18.5 32 18Z" fill="#FFD400"/>
-    <path d="M32 18C40 8 49 11 45 17.5C42 19.5 36 18.5 32 18Z" fill="#FFC400"/>
-    <circle cx="48" cy="46" r="11" fill="#1A1A1A" stroke="#FFFFFF" stroke-width="2"/>
-    <text x="48" y="50.5" text-anchor="middle" fill="#FFFFFF" font-family="Inter,sans-serif" font-size="13" font-weight="800">?</text>
-  </svg>
-`;
 
 let __xmasActiveId = 'set-taladro-percutor-total';
 let __xmasPopupTimer = null;
@@ -573,18 +565,22 @@ function ensureXmasDOM() {
 
         <!-- Stage 2: Unwrapped Secret Gift -->
         <div id="xmas-stage-opened" hidden>
-          <span class="xmas-tag is-unlocked">Beneficio activado</span>
+          <span class="xmas-tag is-unlocked">BENEFICIO ACTIVADO</span>
           <h2 class="xmas-modal-title">¡Regalo Secreto desbloqueado!</h2>
-          <p class="xmas-modal-sub">Se enviará sin cargo dentro del mismo paquete de tu pedido.</p>
+          <p class="xmas-modal-sub">El Kit Navideño Seguridad Pro 3 en 1 se enviará sin cargo dentro del mismo paquete de tu pedido.</p>
 
           <div class="xmas-mystery-preview">
-            <div class="xmas-mystery-thumb">${MYSTERY_GIFT_SVG}</div>
-            <div class="xmas-mystery-info">
-              <p class="xmas-mystery-brand">${XMAS_SECRET_GIFT.brand}</p>
-              <p class="xmas-mystery-name">Regalo Secreto — Producto Sorpresa</p>
-              <p class="xmas-mystery-note">Lo descubrís al recibir tu compra</p>
+            <div class="xmas-mystery-thumb">
+              <img src="${XMAS_SECRET_GIFT.img}" alt="${XMAS_SECRET_GIFT.name}" />
             </div>
-            <span class="xmas-mystery-free">Gratis</span>
+            <div class="xmas-mystery-info">
+              <p class="xmas-mystery-name">${XMAS_SECRET_GIFT.modalTitle}</p>
+              <p class="xmas-mystery-note">${XMAS_SECRET_GIFT.desc}</p>
+            </div>
+            <div class="xmas-mystery-price-col">
+              <span class="xmas-mystery-old">${XMAS_SECRET_GIFT.anchorOldPrice}</span>
+              <span class="xmas-mystery-free">Gratis</span>
+            </div>
           </div>
 
           <button type="button" class="xmas-primary-btn" onclick="acceptGiftAndOpenCart()">
@@ -637,12 +633,10 @@ function syncGiftAndCartUI() {
   if (slot) {
     if (unlocked) {
       slot.innerHTML = `
-        <div class="buybox-gift-row" onclick="openCartDrawer()" role="button" tabindex="0" aria-label="Regalo Secreto incluido en tu carrito">
+        <div class="buybox-gift-row" onclick="openCartDrawer()" role="button" tabindex="0" aria-label="Kit Navideño Seguridad Pro 3 en 1 incluido en tu carrito">
           <div class="buybox-gift-left">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/>
-            </svg>
-            <span class="buybox-gift-text">Regalo Secreto de Navidad incluido</span>
+            <img class="buybox-gift-thumb" src="${XMAS_SECRET_GIFT.img}" alt="${XMAS_SECRET_GIFT.name}" />
+            <span class="buybox-gift-text">Kit Navideño Seguridad Pro 3 en 1 incluido</span>
           </div>
           <span class="buybox-gift-free">Gratis</span>
         </div>
@@ -773,12 +767,13 @@ function renderCartDrawerContents(p) {
 
     ${unlocked ? `
       <article class="vtex-mc-item">
-        <div class="vtex-mc-thumb is-mystery">
-          ${MYSTERY_GIFT_SVG}
+        <div class="vtex-mc-thumb is-gift-kit">
+          <img src="${XMAS_SECRET_GIFT.img}" alt="${XMAS_SECRET_GIFT.name}" />
         </div>
         <div class="vtex-mc-details">
           <p class="vtex-mc-brand">${XMAS_SECRET_GIFT.brand}</p>
           <h3 class="vtex-mc-name">${XMAS_SECRET_GIFT.name}</h3>
+          <p class="vtex-mc-sub">${XMAS_SECRET_GIFT.subtitle}</p>
           <div class="vtex-mc-price-row">
             <p class="vtex-mc-free-val">Gratis</p>
           </div>

@@ -2033,7 +2033,7 @@ details summary { padding: 12px 14px; }
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  padding: 10px 12px;
+  padding: 9px 12px;
   border-radius: var(--radius);
   background: #fafafa;
   border: 1px solid var(--border);
@@ -2045,23 +2045,32 @@ details summary { padding: 12px 14px; }
 .buybox-gift-left {
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: 10px;
   min-width: 0;
 }
-.buybox-gift-left svg {
-  color: var(--success);
+.buybox-gift-thumb {
+  width: 48px;
+  height: 48px;
+  border-radius: 6px;
+  object-fit: contain;
+  border: 1px solid var(--border);
+  background: #ffffff;
   flex-shrink: 0;
 }
 .buybox-gift-text {
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 600;
   color: var(--fg);
   line-height: 1.25;
 }
 .buybox-gift-free {
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 700;
   color: var(--success);
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  padding: 2px 8px;
+  border-radius: 5px;
   flex-shrink: 0;
 }
 
@@ -2235,11 +2244,11 @@ body.has-sticky-buy .xmas-float-gift { bottom: 80px; }
 }
 .xmas-primary-btn:hover { background: var(--primary-dark); }
 
-/* Stage 2 mystery item preview inside modal */
+/* Stage 2 gift card preview inside modal */
 .xmas-mystery-preview {
   margin: 16px 0;
-  padding: 12px 14px;
-  border-radius: var(--radius);
+  padding: 12px;
+  border-radius: 10px;
   background: #fafafa;
   border: 1px solid var(--border);
   display: flex;
@@ -2248,41 +2257,61 @@ body.has-sticky-buy .xmas-float-gift { bottom: 80px; }
   text-align: left;
 }
 .xmas-mystery-thumb {
-  width: 60px;
-  height: 60px;
-  border-radius: 6px;
+  width: 92px;
+  height: 92px;
+  border-radius: 8px;
   background: #ffffff;
   border: 1px solid var(--border);
+  overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
 }
+.xmas-mystery-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
 .xmas-mystery-info {
   flex: 1;
   min-width: 0;
 }
-.xmas-mystery-brand {
-  font-size: 11.5px;
-  color: var(--muted);
-}
 .xmas-mystery-name {
-  font-size: 13.5px;
-  font-weight: 600;
+  font-size: 13px;
+  font-weight: 700;
   color: var(--fg);
   line-height: 1.3;
-  margin-top: 1px;
 }
 .xmas-mystery-note {
-  font-size: 12px;
+  font-size: 11.5px;
   color: var(--muted);
-  margin-top: 2px;
+  line-height: 1.3;
+  margin-top: 3px;
+}
+.xmas-mystery-price-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
+  flex-shrink: 0;
+}
+.xmas-mystery-old {
+  font-size: 11.5px;
+  color: var(--muted);
+  text-decoration: line-through;
+  white-space: nowrap;
 }
 .xmas-mystery-free {
-  font-size: 14px;
+  display: inline-block;
+  font-size: 12.5px;
   font-weight: 700;
-  color: var(--success);
-  flex-shrink: 0;
+  color: #15803d;
+  background: #dcfce7;
+  border: 1px solid #86efac;
+  padding: 3px 9px;
+  border-radius: 6px;
+  white-space: nowrap;
 }
 
 /* =========================================
@@ -2387,10 +2416,20 @@ body.has-sticky-buy .xmas-float-gift { bottom: 80px; }
   height: 100%;
   object-fit: contain;
 }
-.vtex-mc-thumb.is-mystery {
-  background: #fafafa;
+.vtex-mc-thumb.is-gift-kit {
+  background: #ffffff;
   border: 1px solid var(--border);
   border-radius: 6px;
+}
+.vtex-mc-thumb.is-gift-kit img {
+  object-fit: contain;
+}
+.vtex-mc-sub {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.3;
+  margin-top: -4px;
+  margin-bottom: 8px;
 }
 
 .vtex-mc-details {
