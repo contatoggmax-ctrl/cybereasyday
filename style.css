@@ -1979,3 +1979,607 @@ details summary { padding: 12px 14px; }
     height: 44px !important;
   }
 }
+
+[hidden] { display: none !important; }
+
+/* Fix mobile buy button full width when qty-control is absent */
+@media (max-width: 767px) {
+  .product-buybox .btn-buy {
+    grid-column: 1 / -1;
+    height: 48px;
+    font-size: 15px;
+  }
+}
+
+/* =========================================
+   HEADER CART BUTTON (Easy Institutional)
+   ========================================= */
+.header-cart-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  color: #ffffff;
+  transition: background 0.2s ease;
+}
+.header-cart-btn:hover { background: rgba(255, 255, 255, 0.14); }
+
+.header-cart-badge {
+  position: absolute;
+  top: 0;
+  right: -2px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: #ffffff;
+  color: var(--primary);
+  font-size: 11px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.22);
+}
+
+/* =========================================
+   INLINE BUYBOX GIFT ROW (Clean Easy Style)
+   ========================================= */
+.buybox-gift-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius);
+  background: #fafafa;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--success);
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+.buybox-gift-row:hover { background: #f4f4f5; }
+.buybox-gift-left {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+.buybox-gift-left svg {
+  color: var(--success);
+  flex-shrink: 0;
+}
+.buybox-gift-text {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--fg);
+  line-height: 1.25;
+}
+.buybox-gift-free {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--success);
+  flex-shrink: 0;
+}
+
+/* =========================================
+   FLOATING MINIMIZED GIFT PILL (Clean)
+   ========================================= */
+.xmas-float-gift {
+  position: fixed;
+  left: 16px;
+  bottom: 18px;
+  z-index: 950;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 15px;
+  border-radius: 999px;
+  background: var(--fg);
+  color: #ffffff;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.24);
+  font-size: 12.5px;
+  font-weight: 600;
+  transition: bottom 0.3s ease, transform 0.2s ease;
+}
+.xmas-float-gift:hover { transform: translateY(-2px); }
+body.has-sticky-buy .xmas-float-gift { bottom: 80px; }
+.xmas-float-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--primary);
+  flex-shrink: 0;
+}
+
+/* =========================================
+   SECRET GIFT MODAL (Clean Corporate Style)
+   ========================================= */
+.xmas-gift-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2200;
+  background: rgba(0, 0, 0, 0.5);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.xmas-gift-overlay.open {
+  display: flex;
+  animation: vtexFadeIn 0.2s ease-out;
+}
+@keyframes vtexFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.xmas-gift-modal {
+  position: relative;
+  width: 100%;
+  max-width: 376px;
+  background: #ffffff;
+  color: var(--fg);
+  border-radius: 12px;
+  padding: 24px 20px 20px;
+  text-align: center;
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.22);
+  border: 1px solid var(--border);
+  animation: vtexModalIn 0.25s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+@keyframes vtexModalIn {
+  from { transform: scale(0.95) translateY(8px); opacity: 0; }
+  to { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+.xmas-modal-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 32px;
+  height: 32px;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.xmas-modal-close:hover { background: var(--secondary); color: var(--fg); }
+
+.xmas-tag {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 4px;
+  background: rgba(228, 0, 43, 0.08);
+  color: var(--primary);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.xmas-tag.is-unlocked {
+  background: #ecfdf5;
+  color: var(--success);
+}
+
+.xmas-modal-title {
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.25;
+  margin-top: 10px;
+  color: var(--fg);
+  letter-spacing: -0.2px;
+}
+
+.xmas-modal-sub {
+  font-size: 13.5px;
+  color: var(--muted);
+  line-height: 1.45;
+  margin-top: 6px;
+}
+
+.xmas-box-stage {
+  margin: 16px auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.xmas-box-btn {
+  width: 128px;
+  height: 128px;
+  border-radius: 50%;
+  background: #fafafa;
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: xmasBoxFloat 2.2s ease-in-out infinite;
+  transition: border-color 0.2s ease;
+}
+.xmas-box-btn:hover { border-color: var(--primary); }
+.xmas-box-btn svg {
+  width: 88px;
+  height: 88px;
+}
+.xmas-box-btn.shaking {
+  animation: xmasBoxShake 0.42s linear;
+}
+@keyframes xmasBoxFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+@keyframes xmasBoxShake {
+  0%, 100% { transform: rotate(0); }
+  20% { transform: rotate(-10deg) scale(1.05); }
+  40% { transform: rotate(10deg) scale(1.06); }
+  60% { transform: rotate(-10deg) scale(1.07); }
+  80% { transform: rotate(10deg) scale(1.08); }
+}
+
+.xmas-primary-btn {
+  width: 100%;
+  height: 46px;
+  border-radius: var(--radius);
+  background: var(--primary);
+  color: #ffffff;
+  font-size: 14.5px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease;
+}
+.xmas-primary-btn:hover { background: var(--primary-dark); }
+
+/* Stage 2 mystery item preview inside modal */
+.xmas-mystery-preview {
+  margin: 16px 0;
+  padding: 12px 14px;
+  border-radius: var(--radius);
+  background: #fafafa;
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+}
+.xmas-mystery-thumb {
+  width: 60px;
+  height: 60px;
+  border-radius: 6px;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.xmas-mystery-info {
+  flex: 1;
+  min-width: 0;
+}
+.xmas-mystery-brand {
+  font-size: 11.5px;
+  color: var(--muted);
+}
+.xmas-mystery-name {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--fg);
+  line-height: 1.3;
+  margin-top: 1px;
+}
+.xmas-mystery-note {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.xmas-mystery-free {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--success);
+  flex-shrink: 0;
+}
+
+/* =========================================
+   VTEX EASY MINICART DRAWER (Native Retail)
+   ========================================= */
+.vtex-mc-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2300;
+  background: rgba(0, 0, 0, 0.45);
+  display: none;
+  justify-content: flex-end;
+}
+.vtex-mc-overlay.open {
+  display: flex;
+  animation: vtexFadeIn 0.2s ease-out;
+}
+
+.vtex-mc-drawer {
+  width: min(100vw, 396px);
+  height: 100%;
+  height: 100dvh;
+  background: #ffffff;
+  color: var(--fg);
+  display: flex;
+  flex-direction: column;
+  box-shadow: -4px 0 24px rgba(0, 0, 0, 0.14);
+  animation: vtexSlideIn 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes vtexSlideIn {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+/* VTEX Header: "Mi carrito ( 2 productos )" + thin close X */
+.vtex-mc-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--border);
+  background: #ffffff;
+  flex-shrink: 0;
+}
+.vtex-mc-header-title {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+.vtex-mc-header-title h2 {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--fg);
+  letter-spacing: -0.2px;
+}
+.vtex-mc-header-count {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--muted);
+}
+.vtex-mc-close {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--fg);
+  border-radius: 4px;
+  transition: background 0.15s ease;
+}
+.vtex-mc-close:hover { background: var(--secondary); }
+
+/* VTEX Product List */
+.vtex-mc-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0 20px;
+  background: #ffffff;
+}
+
+.vtex-mc-item {
+  display: grid;
+  grid-template-columns: 76px 1fr;
+  gap: 14px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--border);
+  align-items: start;
+}
+
+.vtex-mc-thumb {
+  width: 76px;
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.vtex-mc-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.vtex-mc-thumb.is-mystery {
+  background: #fafafa;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.vtex-mc-details {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.vtex-mc-brand {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--muted);
+  line-height: 1.2;
+  margin-bottom: 3px;
+}
+.vtex-mc-name {
+  font-size: 13.5px;
+  font-weight: 400;
+  color: var(--fg);
+  line-height: 1.38;
+  margin-bottom: 8px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.vtex-mc-price-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.vtex-mc-price {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--fg);
+  line-height: 1.2;
+}
+.vtex-mc-disc {
+  background: var(--primary);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 4px;
+  line-height: 1.2;
+}
+.vtex-mc-old {
+  font-size: 12.5px;
+  color: var(--muted);
+  text-decoration: line-through;
+  margin-top: 2px;
+  line-height: 1.2;
+}
+
+.vtex-mc-free-val {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--success);
+  line-height: 1.2;
+}
+
+.vtex-mc-actions {
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.vtex-mc-stepper {
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  border: 1px solid #d4d4d4;
+  border-radius: 6px;
+  background: #ffffff;
+  user-select: none;
+}
+.vtex-mc-step-btn {
+  width: 30px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  color: var(--muted);
+}
+.vtex-mc-step-btn.is-disabled {
+  color: #c4c4c4;
+  cursor: default;
+}
+.vtex-mc-step-val {
+  min-width: 28px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--fg);
+}
+.vtex-mc-gift-qty {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* Subtle unclaimed row if cart opened before unlocking */
+.vtex-mc-unclaimed {
+  margin: 16px 0;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: #fafafa;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.vtex-mc-unclaimed p {
+  font-size: 12.5px;
+  color: var(--fg);
+  line-height: 1.35;
+}
+.vtex-mc-unclaimed button {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--primary);
+  white-space: nowrap;
+  text-decoration: underline;
+}
+
+/* VTEX Footer Summary */
+.vtex-mc-footer {
+  padding: 16px 20px calc(20px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--border);
+  background: #ffffff;
+  flex-shrink: 0;
+}
+.vtex-mc-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.vtex-mc-sum-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+.vtex-mc-sum-row span {
+  color: var(--fg);
+  font-weight: 500;
+}
+.vtex-mc-sum-row span.is-free {
+  color: var(--success);
+  font-weight: 600;
+}
+.vtex-mc-sum-row.is-total {
+  margin-top: 4px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--fg);
+}
+.vtex-mc-sum-row.is-total span {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--fg);
+}
+
+.vtex-mc-cta {
+  margin-top: 16px;
+  width: 100%;
+  height: 46px;
+  border-radius: var(--radius);
+  background: var(--primary);
+  color: #ffffff;
+  font-size: 14.5px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease;
+}
+.vtex-mc-cta:hover { background: var(--primary-dark); }
+
+#xmas-confetti {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2450;
+}

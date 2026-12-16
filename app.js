@@ -217,7 +217,9 @@ function renderProductPage(p) {
               </div>
             ` : ''}
 
-            <button class="btn-buy" onclick="buyNow('${p.id}')">
+            <div id="buybox-gift-slot"></div>
+
+            <button class="btn-buy" id="main-buy-btn" onclick="buyNow('${p.id}')">
               Comprar ahora
             </button>
 
@@ -359,7 +361,8 @@ function renderProductPage(p) {
     </div>
   `;
 
-  initStickyBuy();
+      initStickyBuy();
+  initXmasFunnel(p);
 
   requestAnimationFrame(() => {
     requestAnimationFrame(() => {
@@ -461,10 +464,447 @@ function scrollToReviews(e) {
 }
 
 function buyNow(id) {
-  const p = PRODUCTS[id];
+  openCartDrawer(id);
+}
+
+function getCheckoutUrl(p) {
   let url = (p && p.checkoutUrl) || DEFAULT_CHECKOUT_URL;
   if (p && p.checkoutUrl && /\/cart\//.test(url)) url = url.replace(/:\d+$/, ':' + qty);
-  window.open(url, '_blank', 'noopener,noreferrer');
+  return url;
+}
+
+// =========================================
+//  SECRET CHRISTMAS GIFT + VTEX MINICART
+// =========================================
+const XMAS_GIFT_KEY = 'xmasGiftUnlocked_v1';
+const XMAS_LAST_PROD_KEY = 'xmasActiveProduct_v1';
+
+const XMAS_SECRET_GIFT = {
+  brand: 'Especial Navidad',
+  name: 'Regalo Secreto de Navidad — Producto Sorpresa',
+};
+
+const MYSTERY_GIFT_SVG = `
+  <svg width="46" height="46" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <rect x="10" y="26" width="44" height="30" rx="4" fill="#E4002B"/>
+    <rect x="28" y="26" width="8" height="30" fill="#FFD400"/>
+    <rect x="7" y="18" width="50" height="9" rx="3" fill="#C80024"/>
+    <rect x="28" y="18" width="8" height="9" fill="#FFE033"/>
+    <path d="M32 18C24 8 15 11 19 17.5C22 19.5 28 18.5 32 18Z" fill="#FFD400"/>
+    <path d="M32 18C40 8 49 11 45 17.5C42 19.5 36 18.5 32 18Z" fill="#FFC400"/>
+    <circle cx="48" cy="46" r="11" fill="#1A1A1A" stroke="#FFFFFF" stroke-width="2"/>
+    <text x="48" y="50.5" text-anchor="middle" fill="#FFFFFF" font-family="Inter,sans-serif" font-size="13" font-weight="800">?</text>
+  </svg>
+`;
+
+let __xmasActiveId = 'set-taladro-percutor-total';
+let __xmasPopupTimer = null;
+let __xmasUnwrapping = false;
+
+function fmtVtexPrice(n) {
+  return '$ ' + Math.round(n).toLocaleString('es-AR', { minimumFractionDigits: 0, maximumFractionDigits: 0 });
+}
+
+function isGiftUnlocked() {
+  try { return localStorage.getItem(XMAS_GIFT_KEY) === '1'; } catch (e) { return false; }
+}
+
+function unlockXmasGift() {
+  try { localStorage.setItem(XMAS_GIFT_KEY, '1'); } catch (e) {}
+  syncGiftAndCartUI();
+}
+
+function getActiveProduct(explicitId) {
+  if (explicitId && PRODUCTS[explicitId]) {
+    __xmasActiveId = explicitId;
+  } else {
+    try {
+      const saved = localStorage.getItem(XMAS_LAST_PROD_KEY);
+      if (!PRODUCTS[__xmasActiveId] && saved && PRODUCTS[saved]) __xmasActiveId = saved;
+    } catch (e) {}
+  }
+  return PRODUCTS[__xmasActiveId] || PRODUCTS['set-taladro-percutor-total'];
+}
+
+function ensureXmasDOM() {
+  if (document.getElementById('xmas-cart-overlay')) return;
+
+  const wrap = document.createElement('div');
+  wrap.innerHTML = `
+    <canvas id="xmas-confetti" aria-hidden="true"></canvas>
+
+    <!-- Floating minimized gift pill -->
+    <button type="button" class="xmas-float-gift" id="xmas-float-gift" hidden onclick="showXmasGiftModal()" aria-label="Abrir regalo secreto">
+      <span class="xmas-float-dot"></span>
+      <span>Regalo Secreto disponible</span>
+    </button>
+
+    <!-- Secret Gift Modal -->
+    <div class="xmas-gift-overlay" id="xmas-gift-overlay" role="dialog" aria-modal="true" aria-labelledby="xmas-gift-heading" onclick="dismissXmasGiftModal()">
+      <div class="xmas-gift-modal" onclick="event.stopPropagation()">
+        <button type="button" class="xmas-modal-close" onclick="dismissXmasGiftModal()" aria-label="Cerrar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+
+        <!-- Stage 1: Unopened Box -->
+        <div id="xmas-stage-closed">
+          <span class="xmas-tag">Especial Navidad</span>
+          <h2 class="xmas-modal-title" id="xmas-gift-heading">Tenés un Regalo Secreto disponible</h2>
+          <p class="xmas-modal-sub">Abrí la caja para sumar un producto sorpresa sin cargo a tu compra de hoy.</p>
+
+          <div class="xmas-box-stage">
+            <button type="button" class="xmas-box-btn" id="xmas-box-btn" onclick="unwrapXmasGift()" aria-label="Abrir regalo">
+              <svg viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect x="18" y="40" width="60" height="42" rx="5" fill="#E4002B"/>
+                <rect x="42" y="40" width="12" height="42" fill="#FFD400"/>
+                <rect x="13" y="28" width="70" height="13" rx="4" fill="#C80024"/>
+                <rect x="42" y="28" width="12" height="13" fill="#FFE033"/>
+                <path d="M48 28C36 13 22 18 28 27C33 30 42 29 48 28Z" fill="#FFD400"/>
+                <path d="M48 28C60 13 74 18 68 27C63 30 54 29 48 28Z" fill="#FFC400"/>
+                <circle cx="48" cy="27" r="4.5" fill="#FFF2A6"/>
+              </svg>
+            </button>
+          </div>
+
+          <button type="button" class="xmas-primary-btn" onclick="unwrapXmasGift()">
+            Abrir regalo
+          </button>
+        </div>
+
+        <!-- Stage 2: Unwrapped Secret Gift -->
+        <div id="xmas-stage-opened" hidden>
+          <span class="xmas-tag is-unlocked">Beneficio activado</span>
+          <h2 class="xmas-modal-title">¡Regalo Secreto desbloqueado!</h2>
+          <p class="xmas-modal-sub">Se enviará sin cargo dentro del mismo paquete de tu pedido.</p>
+
+          <div class="xmas-mystery-preview">
+            <div class="xmas-mystery-thumb">${MYSTERY_GIFT_SVG}</div>
+            <div class="xmas-mystery-info">
+              <p class="xmas-mystery-brand">${XMAS_SECRET_GIFT.brand}</p>
+              <p class="xmas-mystery-name">Regalo Secreto — Producto Sorpresa</p>
+              <p class="xmas-mystery-note">Lo descubrís al recibir tu compra</p>
+            </div>
+            <span class="xmas-mystery-free">Gratis</span>
+          </div>
+
+          <button type="button" class="xmas-primary-btn" onclick="acceptGiftAndOpenCart()">
+            Ver mi carrito
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- VTEX Easy Minicart Drawer -->
+    <div class="vtex-mc-overlay" id="xmas-cart-overlay" role="dialog" aria-modal="true" aria-labelledby="vtex-mc-heading" onclick="closeCartDrawer()">
+      <aside class="vtex-mc-drawer" onclick="event.stopPropagation()">
+        <header class="vtex-mc-header">
+          <div class="vtex-mc-header-title">
+            <h2 id="vtex-mc-heading">Mi carrito</h2>
+            <span class="vtex-mc-header-count" id="xmas-cart-count-pill">( 2 productos )</span>
+          </div>
+          <button type="button" class="vtex-mc-close" onclick="closeCartDrawer()" aria-label="Cerrar carrito">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </header>
+
+        <section class="vtex-mc-list" id="xmas-cart-body"></section>
+
+        <footer class="vtex-mc-footer" id="xmas-cart-foot"></footer>
+      </aside>
+    </div>
+  `;
+  document.body.appendChild(wrap);
+}
+
+function syncHeaderCartBadge() {
+  const badge = document.getElementById('header-cart-badge');
+  if (!badge) return;
+  if (isGiftUnlocked()) {
+    badge.textContent = '2';
+    badge.hidden = false;
+  } else {
+    badge.hidden = true;
+  }
+}
+
+function syncGiftAndCartUI() {
+  syncHeaderCartBadge();
+  const unlocked = isGiftUnlocked();
+  const floatBtn = document.getElementById('xmas-float-gift');
+  if (floatBtn && unlocked) floatBtn.hidden = true;
+
+  const slot = document.getElementById('buybox-gift-slot');
+  if (slot) {
+    if (unlocked) {
+      slot.innerHTML = `
+        <div class="buybox-gift-row" onclick="openCartDrawer()" role="button" tabindex="0" aria-label="Regalo Secreto incluido en tu carrito">
+          <div class="buybox-gift-left">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/>
+            </svg>
+            <span class="buybox-gift-text">Regalo Secreto de Navidad incluido</span>
+          </div>
+          <span class="buybox-gift-free">Gratis</span>
+        </div>
+      `;
+    } else {
+      slot.innerHTML = '';
+    }
+  }
+}
+
+function initXmasFunnel(p) {
+  __xmasActiveId = p.id;
+  try { localStorage.setItem(XMAS_LAST_PROD_KEY, p.id); } catch (e) {}
+  ensureXmasDOM();
+  syncGiftAndCartUI();
+
+  if (__xmasPopupTimer) clearTimeout(__xmasPopupTimer);
+  if (!isGiftUnlocked()) {
+    __xmasPopupTimer = setTimeout(() => {
+      const cartEl = document.getElementById('xmas-cart-overlay');
+      if (cartEl && cartEl.classList.contains('open')) return;
+      if (!isGiftUnlocked()) showXmasGiftModal();
+    }, 3800);
+  }
+}
+
+function showXmasGiftModal() {
+  ensureXmasDOM();
+  if (__xmasPopupTimer) clearTimeout(__xmasPopupTimer);
+  const floatBtn = document.getElementById('xmas-float-gift');
+  if (floatBtn) floatBtn.hidden = true;
+
+  const closedStage = document.getElementById('xmas-stage-closed');
+  const openedStage = document.getElementById('xmas-stage-opened');
+  if (isGiftUnlocked()) {
+    closedStage.hidden = true;
+    openedStage.hidden = false;
+  } else {
+    closedStage.hidden = false;
+    openedStage.hidden = true;
+  }
+
+  const overlay = document.getElementById('xmas-gift-overlay');
+  overlay.classList.add('open');
+  try { if (typeof fbq === 'function') fbq('trackCustom', 'XmasGiftShown', { product: __xmasActiveId }); } catch (e) {}
+}
+
+function dismissXmasGiftModal() {
+  const overlay = document.getElementById('xmas-gift-overlay');
+  if (overlay) overlay.classList.remove('open');
+  if (!isGiftUnlocked()) {
+    const floatBtn = document.getElementById('xmas-float-gift');
+    if (floatBtn) floatBtn.hidden = false;
+  }
+}
+
+function unwrapXmasGift() {
+  if (__xmasUnwrapping) return;
+  __xmasUnwrapping = true;
+  const boxBtn = document.getElementById('xmas-box-btn');
+  if (boxBtn) boxBtn.classList.add('shaking');
+
+  setTimeout(() => {
+    __xmasUnwrapping = false;
+    if (boxBtn) boxBtn.classList.remove('shaking');
+    unlockXmasGift();
+    const closedStage = document.getElementById('xmas-stage-closed');
+    const openedStage = document.getElementById('xmas-stage-opened');
+    if (closedStage) closedStage.hidden = true;
+    if (openedStage) openedStage.hidden = false;
+    launchXmasConfetti();
+    try { if (typeof fbq === 'function') fbq('trackCustom', 'XmasGiftUnwrapped', { product: __xmasActiveId }); } catch (e) {}
+  }, 420);
+}
+
+function acceptGiftAndOpenCart() {
+  unlockXmasGift();
+  const overlay = document.getElementById('xmas-gift-overlay');
+  if (overlay) overlay.classList.remove('open');
+  openCartDrawer(__xmasActiveId);
+}
+
+function claimGiftInsideCart() {
+  unlockXmasGift();
+  renderCartDrawerContents(getActiveProduct());
+  try { if (typeof fbq === 'function') fbq('trackCustom', 'XmasGiftClaimedInCart', { product: __xmasActiveId }); } catch (e) {}
+}
+
+function notifyPromoQtyLimit() {
+  showToast('Máximo 1 unidad promocional por pedido');
+}
+
+function renderCartDrawerContents(p) {
+  const unlocked = isGiftUnlocked();
+  const countPill = document.getElementById('xmas-cart-count-pill');
+  const body = document.getElementById('xmas-cart-body');
+  const foot = document.getElementById('xmas-cart-foot');
+  if (!body || !foot) return;
+
+  const pPrice = parsePrice(p.price);
+  const pOld = parsePrice(p.oldPrice) || pPrice;
+  const checkoutUrl = getCheckoutUrl(p);
+
+  if (countPill) countPill.textContent = unlocked ? '( 2 productos )' : '( 1 producto )';
+
+  body.innerHTML = `
+    <article class="vtex-mc-item">
+      <div class="vtex-mc-thumb">
+        <img src="${p.images[0]}" alt="${p.name}" />
+      </div>
+      <div class="vtex-mc-details">
+        <p class="vtex-mc-brand">${p.brand}</p>
+        <h3 class="vtex-mc-name">${p.name}</h3>
+        <div class="vtex-mc-price-row">
+          <p class="vtex-mc-price">${fmtVtexPrice(pPrice)}</p>
+          ${p.discount ? `<span class="vtex-mc-disc">-${p.discount}%</span>` : ''}
+        </div>
+        ${p.oldPrice ? `<p class="vtex-mc-old"><span>${fmtVtexPrice(pOld)}</span></p>` : ''}
+        <div class="vtex-mc-actions">
+          <div class="vtex-mc-stepper" aria-label="Cantidad">
+            <button type="button" class="vtex-mc-step-btn is-disabled" aria-label="Disminuir">−</button>
+            <div class="vtex-mc-step-val">1</div>
+            <button type="button" class="vtex-mc-step-btn" onclick="notifyPromoQtyLimit()" aria-label="Aumentar">+</button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    ${unlocked ? `
+      <article class="vtex-mc-item">
+        <div class="vtex-mc-thumb is-mystery">
+          ${MYSTERY_GIFT_SVG}
+        </div>
+        <div class="vtex-mc-details">
+          <p class="vtex-mc-brand">${XMAS_SECRET_GIFT.brand}</p>
+          <h3 class="vtex-mc-name">${XMAS_SECRET_GIFT.name}</h3>
+          <div class="vtex-mc-price-row">
+            <p class="vtex-mc-free-val">Gratis</p>
+          </div>
+          <div class="vtex-mc-actions">
+            <span class="vtex-mc-gift-qty">Cantidad: 1</span>
+          </div>
+        </div>
+      </article>
+    ` : `
+      <div class="vtex-mc-unclaimed">
+        <p>Tenés 1 Regalo Secreto de Navidad disponible sin cargo</p>
+        <button type="button" onclick="claimGiftInsideCart()">Sumar gratis</button>
+      </div>
+    `}
+  `;
+
+  foot.innerHTML = `
+    <div class="vtex-mc-summary">
+      <div class="vtex-mc-sum-row">
+        <p>Precio de mis productos</p>
+        <span>${fmtVtexPrice(pOld)}</span>
+      </div>
+      <div class="vtex-mc-sum-row">
+        <p>Precio con descuento</p>
+        <span>${fmtVtexPrice(pPrice)}</span>
+      </div>
+      <div class="vtex-mc-sum-row">
+        <p>Envío</p>
+        <span class="is-free">Gratis</span>
+      </div>
+      <div class="vtex-mc-sum-row is-total">
+        <p>Total</p>
+        <span>${fmtVtexPrice(pPrice)}</span>
+      </div>
+    </div>
+
+    <a class="vtex-mc-cta" id="xmas-checkout-link" href="${checkoutUrl}" onclick="trackXmasCheckout('${p.id}')">
+      Finalizar compra
+    </a>
+  `;
+}
+
+function trackXmasCheckout(id) {
+  const p = PRODUCTS[id] || getActiveProduct();
+  try {
+    if (typeof fbq === 'function') {
+      fbq('track', 'InitiateCheckout', {
+        value: parsePrice(p.price),
+        currency: 'ARS',
+        num_items: isGiftUnlocked() ? 2 : 1,
+      });
+    }
+  } catch (e) {}
+}
+
+function openCartDrawer(id) {
+  if (__xmasPopupTimer) clearTimeout(__xmasPopupTimer);
+  ensureXmasDOM();
+  const giftOverlay = document.getElementById('xmas-gift-overlay');
+  if (giftOverlay) giftOverlay.classList.remove('open');
+
+  const p = getActiveProduct(id);
+  renderCartDrawerContents(p);
+
+  const cartOverlay = document.getElementById('xmas-cart-overlay');
+  cartOverlay.classList.add('open');
+  document.body.style.overflow = 'hidden';
+
+  try {
+    if (typeof fbq === 'function') {
+      fbq('trackCustom', 'OpenCartDrawer', { product: p.id, has_gift: isGiftUnlocked() });
+    }
+  } catch (e) {}
+}
+
+function closeCartDrawer() {
+  const cartOverlay = document.getElementById('xmas-cart-overlay');
+  if (cartOverlay) cartOverlay.classList.remove('open');
+  document.body.style.overflow = '';
+  if (!isGiftUnlocked()) {
+    const floatBtn = document.getElementById('xmas-float-gift');
+    if (floatBtn && document.getElementById('product-page-container')) floatBtn.hidden = false;
+  }
+}
+
+function launchXmasConfetti() {
+  const canvas = document.getElementById('xmas-confetti');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  const colors = ['#e4002b', '#ffd400', '#16a34a', '#ffffff'];
+  const pieces = [];
+  for (let k = 0; k < 70; k++) {
+    pieces.push({
+      x: canvas.width * 0.5 + (Math.random() - 0.5) * 80,
+      y: canvas.height * 0.45,
+      vx: (Math.random() - 0.5) * 12,
+      vy: -Math.random() * 11 - 3,
+      size: Math.random() * 6 + 4,
+      color: colors[k % colors.length],
+      rot: Math.random() * 360,
+      vr: (Math.random() - 0.5) * 12,
+    });
+  }
+  let frames = 0;
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    pieces.forEach(pt => {
+      pt.x += pt.vx;
+      pt.y += pt.vy;
+      pt.vy += 0.35;
+      pt.vx *= 0.99;
+      pt.rot += pt.vr;
+      ctx.save();
+      ctx.translate(pt.x, pt.y);
+      ctx.rotate((pt.rot * Math.PI) / 180);
+      ctx.fillStyle = pt.color;
+      ctx.fillRect(-pt.size / 2, -pt.size / 2, pt.size, pt.size * 0.65);
+      ctx.restore();
+    });
+    frames++;
+    if (frames < 110) requestAnimationFrame(draw);
+    else ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }
+  requestAnimationFrame(draw);
 }
 
 
@@ -882,5 +1322,6 @@ if (document.getElementById('product-page-container')) {
 document.addEventListener('DOMContentLoaded', () => {
   initCarousel('hero');
   initBackToTop();
+  syncHeaderCartBadge();
   if (!__productRendered) initProductPage();
 });
