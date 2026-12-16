@@ -485,7 +485,9 @@ const XMAS_SECRET_GIFT = {
   name: 'Kit Navideño Seguridad Pro 3 en 1',
   desc: 'Protector auditivo + Guantes + Lentes de protección',
   anchorOldPrice: '$ 24.900',
-  img: 'images/easy/kit-seguridad-total.jpg?v=2',
+  anchorValue: 24900,
+  modalImg: 'images/easy/kit-seguridad-total.jpg?v=2',
+  cartImg: 'images/easy/kit-seguridad-thumb.jpg?v=1',
 };
 
 let __xmasActiveId = 'set-taladro-percutor-total';
@@ -577,7 +579,7 @@ function ensureXmasDOM() {
 
           <div class="xmas-mystery-preview">
             <div class="xmas-mystery-thumb">
-              <img src="${XMAS_SECRET_GIFT.img}" alt="${XMAS_SECRET_GIFT.name}" />
+              <img src="${XMAS_SECRET_GIFT.modalImg}" alt="${XMAS_SECRET_GIFT.name}" />
             </div>
             <div class="xmas-mystery-info">
               <p class="xmas-mystery-name">${XMAS_SECRET_GIFT.modalTitle}</p>
@@ -641,7 +643,7 @@ function syncGiftAndCartUI() {
       slot.innerHTML = `
         <div class="buybox-gift-row" onclick="openCartDrawer()" role="button" tabindex="0" aria-label="Kit Navideño Seguridad Pro 3 en 1 incluido en tu carrito">
           <div class="buybox-gift-left">
-            <img class="buybox-gift-thumb" src="${XMAS_SECRET_GIFT.img}" alt="${XMAS_SECRET_GIFT.name}" />
+            <img class="buybox-gift-thumb" src="${XMAS_SECRET_GIFT.cartImg}" alt="${XMAS_SECRET_GIFT.name}" />
             <span class="buybox-gift-text">Kit Navideño Seguridad Pro 3 en 1 incluido</span>
           </div>
           <span class="buybox-gift-free">Gratis</span>
@@ -738,6 +740,7 @@ function renderCartDrawerContents(p) {
 
   const pPrice = parsePrice(p.price);
   const pOld = parsePrice(p.oldPrice) || pPrice;
+  const totalProductsOld = unlocked ? (pOld + XMAS_SECRET_GIFT.anchorValue) : pOld;
   const checkoutUrl = getCheckoutUrl(p);
 
   if (countPill) countPill.textContent = unlocked ? '( 2 productos )' : '( 1 producto )';
@@ -764,7 +767,7 @@ function renderCartDrawerContents(p) {
     ${unlocked ? `
       <article class="vtex-mc-item">
         <div class="vtex-mc-thumb is-gift-kit">
-          <img src="${XMAS_SECRET_GIFT.img}" alt="${XMAS_SECRET_GIFT.name}" />
+          <img src="${XMAS_SECRET_GIFT.cartImg}" alt="${XMAS_SECRET_GIFT.name}" />
         </div>
         <div class="vtex-mc-details">
           <p class="vtex-mc-brand">${XMAS_SECRET_GIFT.brand}</p>
@@ -773,6 +776,7 @@ function renderCartDrawerContents(p) {
           <div class="vtex-mc-price-row">
             <p class="vtex-mc-free-val">Gratis</p>
           </div>
+          <p class="vtex-mc-old"><span>${XMAS_SECRET_GIFT.anchorOldPrice}</span></p>
           <div class="vtex-mc-actions">
             <span class="vtex-mc-gift-qty">Cantidad: 1</span>
           </div>
@@ -790,7 +794,7 @@ function renderCartDrawerContents(p) {
     <div class="vtex-mc-summary">
       <div class="vtex-mc-sum-row">
         <p>Precio de mis productos</p>
-        <span>${fmtVtexPrice(pOld)}</span>
+        <span>${fmtVtexPrice(totalProductsOld)}</span>
       </div>
       <div class="vtex-mc-sum-row">
         <p>Precio con descuento</p>

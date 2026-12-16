@@ -2394,7 +2394,7 @@ body.has-sticky-buy .xmas-float-gift { bottom: 80px; }
 
 .vtex-mc-item {
   display: grid;
-  grid-template-columns: 76px 1fr;
+  grid-template-columns: 82px 1fr;
   gap: 14px;
   padding: 20px 0;
   border-bottom: 1px solid var(--border);
@@ -2402,8 +2402,8 @@ body.has-sticky-buy .xmas-float-gift { bottom: 80px; }
 }
 
 .vtex-mc-thumb {
-  width: 76px;
-  height: 76px;
+  width: 82px;
+  height: 82px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -2423,6 +2423,7 @@ body.has-sticky-buy .xmas-float-gift { bottom: 80px; }
 }
 .vtex-mc-thumb.is-gift-kit img {
   object-fit: contain;
+  transform: scale(1.06);
 }
 .vtex-mc-sub {
   font-size: 12px;
