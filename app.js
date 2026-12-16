@@ -530,8 +530,11 @@ function ensureXmasDOM() {
     <canvas id="xmas-confetti" aria-hidden="true"></canvas>
 
     <!-- Floating minimized gift pill -->
-    <button type="button" class="xmas-float-gift" id="xmas-float-gift" hidden onclick="showXmasGiftModal()" aria-label="Abrir regalo secreto">
-      <span class="xmas-float-dot"></span>
+    <button type="button" class="xmas-float-gift" id="xmas-float-gift" hidden aria-label="Abrir regalo secreto">
+      <span class="xmas-float-dot" aria-hidden="true"></span>
+      <svg class="xmas-float-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/>
+      </svg>
       <span>Regalo Secreto disponible</span>
     </button>
 
@@ -614,6 +617,15 @@ function ensureXmasDOM() {
     </div>
   `;
   document.body.appendChild(wrap);
+
+  const floatBtn = document.getElementById('xmas-float-gift');
+  if (floatBtn) {
+    floatBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      showXmasGiftModal();
+    });
+  }
 }
 
 function syncHeaderCartBadge() {
@@ -651,19 +663,68 @@ function syncGiftAndCartUI() {
   }
 }
 
+function preloadXmasGiftImages() {
+  [XMAS_SECRET_GIFT.modalImg, XMAS_SECRET_GIFT.cartImg].forEach(src => {
+    if (!src) return;
+    const im = new Image();
+    im.src = src;
+  });
+}
+
+function scheduleXmasGiftAfterLoad() {
+  if (__xmasPopupTimer) clearTimeout(__xmasPopupTimer);
+  let started = false;
+
+  const startCountdown = () => {
+    if (started) return;
+    started = true;
+    preloadXmasGiftImages();
+    __xmasPopupTimer = setTimeout(() => {
+      const cartEl = document.getElementById('xmas-cart-overlay');
+      if (cartEl && cartEl.classList.contains('open')) return;
+      const floatBtn = document.getElementById('xmas-float-gift');
+      if (floatBtn && !floatBtn.hidden) return;
+      if (!isGiftUnlocked()) showXmasGiftModal();
+    }, 2600);
+  };
+
+  const waitForMainImageAndWindow = () => {
+    const mainImg = document.getElementById('main-product-img');
+    let imgReady = !mainImg || (mainImg.complete && mainImg.naturalWidth > 0);
+    let winReady = document.readyState === 'complete';
+
+    const checkBoth = () => {
+      if (imgReady && winReady) startCountdown();
+    };
+
+    if (!imgReady && mainImg) {
+      mainImg.addEventListener('load', () => { imgReady = true; checkBoth(); }, { once: true });
+      mainImg.addEventListener('error', () => { imgReady = true; checkBoth(); }, { once: true });
+    }
+    if (!winReady) {
+      window.addEventListener('load', () => { winReady = true; checkBoth(); }, { once: true });
+      // Fallback de segurança caso algum script externo demore em 4G, desde que a imagem principal já tenha carregado
+      setTimeout(() => { winReady = true; checkBoth(); }, 3500);
+    }
+    // Fallback máximo absoluto se a conexão travar algum asset secundário
+    setTimeout(startCountdown, 6500);
+    checkBoth();
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', waitForMainImageAndWindow, { once: true });
+  } else {
+    waitForMainImageAndWindow();
+  }
+}
+
 function initXmasFunnel(p) {
   __xmasActiveId = p.id;
   __xmasGiftUnlocked = false;
   try { localStorage.setItem(XMAS_LAST_PROD_KEY, p.id); } catch (e) {}
   ensureXmasDOM();
   syncGiftAndCartUI();
-
-  if (__xmasPopupTimer) clearTimeout(__xmasPopupTimer);
-  __xmasPopupTimer = setTimeout(() => {
-    const cartEl = document.getElementById('xmas-cart-overlay');
-    if (cartEl && cartEl.classList.contains('open')) return;
-    if (!isGiftUnlocked()) showXmasGiftModal();
-  }, 2600);
+  scheduleXmasGiftAfterLoad();
 }
 
 function showXmasGiftModal() {

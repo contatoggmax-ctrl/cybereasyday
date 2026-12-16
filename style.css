@@ -2074,32 +2074,48 @@ details summary { padding: 12px 14px; }
 }
 
 /* =========================================
-   FLOATING MINIMIZED GIFT PILL (Clean)
+   FLOATING MINIMIZED GIFT PILL (Clean & Mobile-Safe)
    ========================================= */
 .xmas-float-gift {
   position: fixed;
-  left: 16px;
-  bottom: 18px;
-  z-index: 950;
+  left: 14px;
+  bottom: calc(18px + env(safe-area-inset-bottom));
+  z-index: 1100;
+  min-height: 44px;
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 10px 15px;
+  padding: 10px 16px;
   border-radius: 999px;
   background: var(--fg);
   color: #ffffff;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.24);
-  font-size: 12.5px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+  font-size: 13px;
   font-weight: 600;
-  transition: bottom 0.3s ease, transform 0.2s ease;
+  cursor: pointer;
+  pointer-events: auto;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: bottom 0.3s ease, transform 0.18s ease;
 }
 .xmas-float-gift:hover { transform: translateY(-2px); }
-body.has-sticky-buy .xmas-float-gift { bottom: 80px; }
+.xmas-float-gift:active { transform: scale(0.96); }
+body.has-sticky-buy .xmas-float-gift {
+  bottom: calc(82px + env(safe-area-inset-bottom));
+}
 .xmas-float-dot {
   width: 8px;
   height: 8px;
   border-radius: 50%;
   background: var(--primary);
+  box-shadow: 0 0 0 3px rgba(228, 0, 43, 0.25);
+  flex-shrink: 0;
+}
+.xmas-float-svg {
+  width: 16px;
+  height: 16px;
+  color: #ffd400;
   flex-shrink: 0;
 }
 
